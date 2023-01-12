@@ -23,10 +23,13 @@ class SerialThread(threading.Thread, sg.Window):
 
 class App():
     def __init__(self):
-        self.layout = [  [sg.Text("Welcome, Annie")],
-            [sg.Text("This is the signal", key = '-RawSignal-')],
-            [sg.Button('Get Signal', key = '-StartSignal-'), sg.Button('Stop', key = '-StopSignal-')] ]
-        self.window = sg.Window('Window Title', self.layout)
+        buttonSize = (12,3)
+        textFont = 'Franklin 18'
+        self.layout = [[sg.Text("Welcome, Annie", font = textFont, size = (80,10))],
+            [sg.Text("This is the signal", key = '-RawSignal-', font = textFont)],
+            [sg.Button('Get Signal', key = '-StartSignal-', size = buttonSize), sg.Button('Stop', key = '-StopSignal-', size = buttonSize)]]
+        
+        self.window = sg.Window('Press-on', self.layout)
         self.running = True
 
         self.queue = Queue.Queue()
